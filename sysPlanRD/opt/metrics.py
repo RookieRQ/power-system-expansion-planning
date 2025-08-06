@@ -141,7 +141,7 @@ def compareOC(OC_list_RD, OC_list_original, mapped_label, figure=True, mode='est
         plt.grid(True)
         plt.tight_layout()
 
-        plt.savefig(f'OC_OD_{mode}_{plot_name}.png', dpi=300)
+        plt.savefig(f'OC_OD_{mode}_{plot_name}.pdf')
 
         plt.show()
 
@@ -193,7 +193,7 @@ def compareOC(OC_list_RD, OC_list_original, mapped_label, figure=True, mode='est
 
         plt.tight_layout()
 
-        plt.savefig(f'OC_RD_{mode}_{plot_name}.png', dpi=300)
+        plt.savefig(f'OC_RD_{mode}_{plot_name}.pdf')
 
         plt.show()
     else:
@@ -230,13 +230,15 @@ def drawOC_RD(diff_OC_list, cluster, mapped_label):
 def drawOC_combined(diff_OC_real_RD_original, diff_OC_real_RD_optimal, plot_name='None'):
     # Combined plot
     # Create figure and first y-axis (left)
+    # size of the figure should be long and narrow
+    plt.figure(figsize=(18, 6))  # Adjust the size as needed
     fig, ax1 = plt.subplots()
     # Plot the first set of data as bars
     time_index_RD = np.arange(len(diff_OC_real_RD_original), dtype=int)
     width = 0.35  # width of the bars
     ax1.bar(time_index_RD + 1 - width / 2, diff_OC_real_RD_original, width, color='b', alpha=0.7)
-    plt.xlabel('Representative day index $(rd \in \mathcal{R})$')
-    plt.ylabel('$\Delta OC[\hat{ID}]$ in terms of each representative day [$\$$]', color='b')
+    plt.xlabel('Representative day index $(rd \in \hat{Z})$')
+    plt.ylabel('$\Delta C^{op}(\hat{x})$ for each RD [$\$$]', color='b')
     ax1.tick_params('y', colors='b')
 
     # Create a twin Axes sharing the x-axis for the second y-axis (right)
@@ -244,8 +246,8 @@ def drawOC_combined(diff_OC_real_RD_original, diff_OC_real_RD_optimal, plot_name
 
     # Plot the second set of data as bars
     ax2.bar(time_index_RD + 1 + width / 2, diff_OC_real_RD_optimal, width, color='r', alpha=0.7)
-    plt.xlabel('Representative day index $(rd \in \mathcal{R})$')
-    plt.ylabel('$\Delta OC[ID^*]$ in terms of each representative day [$\$$]', color='r')
+    plt.xlabel('Representative day index $(rd \in \hat{Z})$')
+    plt.ylabel('$\Delta C^{op}(x^*)$ for each RD [$\$$]', color='r')
     ax2.tick_params('y', colors='r')
 
     # Set the y-axis range for the two plots so that the 0 line is in the middle
@@ -260,7 +262,7 @@ def drawOC_combined(diff_OC_real_RD_original, diff_OC_real_RD_optimal, plot_name
     plt.xticks(np.arange(0, len(diff_OC_real_RD_original), step=5, dtype=int), rotation='vertical')
     plt.tight_layout()
 
-    plt.savefig(f'OC_RD_combined_{plot_name}.png', dpi=300)
+    plt.savefig(f'OC_RD_combined_{plot_name}.pdf')
     plt.show()
 
     return
