@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# figures for the paper
+final version of figures/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Temporary result files
+RepresentativeSet_temp_*.xlsx
+result_HC_*.xlsx
+trial.ipynb
+individual_case_analysis.ipynb
+Feedback.ipynb
+**/Modified-RTS-24-bus_TEP_planned.xlsx
+RepresentativeSet_hierwithfeedback_.xlsx
+
+RepresentativeSet_a000_40_1.xlsx
+
+# VS Code
+.vscode/
+
+# GitHub Actions (if not needed)
+# .github/
+copilot-instructions.md
+
+# macOS
+.DS_Store
